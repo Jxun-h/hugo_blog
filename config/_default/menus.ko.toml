@@ -1,0 +1,16 @@
+[[main]]
+  name = "Engineering"
+  pageRef = "engineering"
+  weight = 10
+[[main]]
+  name = "Posts"
+  pageRef = "posts"
+  weight = 20
+[[main]]
+  name = "About"
+  pageRef = "about"
+  weight = 30
+[[main]]
+  name = "Resume"
+  pageRef = "resume"
+  weight = 40

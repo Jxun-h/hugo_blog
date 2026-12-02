@@ -1,0 +1,12 @@
+baseURL = "https://jxun-h.github.io/"
+theme = "blowfish"
+defaultContentLanguage = "ko"
+enableRobotsTXT = true
+paginate = 10
+summaryLength = 30
+[taxonomies]
+  tag = "tags"
+  category = "categories"
+  series = "series"
+[outputs]
+  home = ["HTML", "RSS", "JSON"]

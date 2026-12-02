@@ -1,0 +1,17 @@
+locale = "ko-KR"
+label = "한국어"
+weight = 1
+title = "Jxun-h Dev Log"
+[params]
+  displayName = "KO"
+  isoCode = "ko"
+  dateFormat = "2006-01-02"
+  description = "커머스 주문·물류 백엔드를 만들고 운영합니다"
+[params.author]
+  name = "조형준"
+  headline = "Backend Developer"
+  bio = "커머스 주문·물류 백엔드를 만들고 운영합니다. 운영에서 실제로 터진 문제를 기록합니다."
+  links = [
+    { github = "https://github.com/Jxun-h" },
+    { email = "mailto:its1108@kakao.com" },
+  ]
