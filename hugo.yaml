@@ -1,5 +1,5 @@
 baseURL: https://jxun-h.github.io/
-languageCode: ko-kr
+locale: ko-kr
 title: Jxun-h Dev Log
 paginate: 10
 theme: PaperMod
@@ -12,7 +12,7 @@ buildExpired: false
 enableEmoji: true
 pygmentsUseClasses: true
 
-mainsections: ["posts", "papermod"]
+mainsections: ["engineering"]
 
 minify:
   disableXML: true
@@ -35,7 +35,7 @@ languages:
   #         url: https://github.com/adityatelange/hugo-PaperMod/wiki/Features#profile-mode
 
   en:
-    languageName: "English"
+    label: "English"
     weight: 1
     taxonomies:
       category: categories
@@ -43,6 +43,12 @@ languages:
       series: series
     menu:
       main:
+        - name: Engineering
+          url: engineering/
+          weight: 1
+        - name: Posts
+          url: posts/
+          weight: 3
         - name: About
           url: about/
           weight: 2
@@ -97,18 +103,14 @@ languages:
             url: tags
 
       homeInfoParams:
-        Title: "Wellcome to My Blog!🙋🏻‍♂️💻"
+        Title: "조형준 · Backend Developer"
         Content: >
-          이 블로그에서는 아래와 같은 다양한 주제를 포스팅합니다.
-            1. BOJ 알고리즘 문제 풀이
-            2. 알고리즘을 공부한 자료
-            3. 백엔드에 대한 공부
-            4. 백엔드 개발을 하며 겪은 문제를 해결한 경험
+          커머스 주문·물류 백엔드를 만들고 운영합니다.
 
-          이외에도 다양한 주제로 포스팅을 합니다.
+          운영에서 실제로 터진 문제를 어떻게 진단하고 고쳤는지 기록합니다.
+          재현 가능한 최소 예제는 [engineering-notes](https://github.com/Jxun-h/engineering-notes) 에 함께 둡니다.
 
-
-          2024년 1월 9일부터 github.io를 기반한 블로그를 직접 개발하고 있습니다.
+          알고리즘 풀이와 CS 정리는 [Posts](/posts/) 에 모아 두었습니다.
 
       socialIcons:
         - name: github

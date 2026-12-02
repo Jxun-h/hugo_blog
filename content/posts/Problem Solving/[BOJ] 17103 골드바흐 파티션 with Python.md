@@ -1,8 +1,7 @@
 ---
 author: ["Jxun-h"]
 title: "[BOJ] 17103 골드바흐 파티션 with Python"
-date: "2022-07-06
-"
+date: "2022-07-06"
 description: ""
 summary: ""
 tags: ["자료구조", "PS", "정수론", "소수판별", "에라토스테네스의 체", "백준", "BOJ"]

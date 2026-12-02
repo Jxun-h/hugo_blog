@@ -14,6 +14,7 @@ ShowToc: false
 ### Contact.
 
 Github : [github.com/Jxun-h][1]  
+Engineering Notes : [engineering-notes][5]  
 Tistory : [dreamtreeits.tistory.com][2]  
 Email : its1108@kakao.com
 <br><br>
@@ -35,8 +36,8 @@ Email : its1108@kakao.com
 코딩 테스트를 위해 고민했던 내용과 해결 과정들을 오로지 머리로만 기억하는 것에 한계가 있음을 느꼈습니다.  
 블로그를 제 두뇌의 외장하드로 쓰기 결심하고, [티스토리][2]에서 포스팅을 시작했습니다.  
 그 후 약 1년간 꾸준히 알고리즘 풀이를 포스팅 했고, 2023년 4월 18일 이후 공백기간이 있었습니다.  
-2024년을 맞이해 블로그 작성을 통해 쌓여가는 경험과 지식을 되돌아보고 회고록도 써보려고 합니다.  
-다시 시작하는 저의 블로그는 [github.io][4] 로 시작해보려 합니다.
+지금은 알고리즘 풀이보다 **운영에서 실제로 터진 문제**를 어떻게 진단하고 고쳤는지 쓰는 쪽에 무게를 둡니다.  
+글만으로는 검증이 안 되므로, 재현 가능한 최소 예제를 [engineering-notes][5] 에 함께 둡니다.
 <br><br>
 
 
@@ -44,3 +45,5 @@ Email : its1108@kakao.com
 [1]: https://github.com/Jxun-h
 [2]: https://dreamtreeits.tistory.com
 [4]: https://github.com/Jxun-h/jxun-h.github.io
+
+[5]: https://github.com/Jxun-h/engineering-notes

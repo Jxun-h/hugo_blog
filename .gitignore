@@ -1,0 +1,9 @@
+# Hugo 빌드 산출물. 배포는 jxun-h.github.io 저장소가 맡는다.
+public/
+resources/_gen/
+.hugo_build.lock
+
+# 에디터 / OS
+.idea/
+.vscode/
+.DS_Store
