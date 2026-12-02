@@ -173,7 +173,7 @@ TocOpen: false
 <p style="font-size: 75%;">Author, Maintainer<br>21.08.28 - 현재</p>
 
 비정기적으로 새롭게 배우고 공부한 내용 등을 글로 작성해 공유합니다.  
-블로그는 이전에 약 1년간 사용하던 [Tistory][1] 와 현재 보고 계신 [Github Pages][2]가 있습니다.  
+블로그는 현재 보고 계신 [Github Pages][2] 입니다.  
 현재 블로그는 Hugo + github.io 를 사용해 구현했습니다.
 <br><br>
 
@@ -293,5 +293,4 @@ TocOpen: false
 
 ---
 
-[1]: https://dreamtreeits.tistory.com/
 [2]: https://github.com/Jxun-h/jxun-h.github.io/
