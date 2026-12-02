@@ -14,13 +14,63 @@ TocOpen: false
 
 <!-- company start -->
 
+### AiniNetworks
+
+<!-- project start -->
+
+|          |     |                                  |
+| -------- | --- | -------------------------------- |
+| period   |     | 24.05 - current                  |
+| position |     | Back-end Engineer                |
+| project  |     | 커머스 주문·물류 플랫폼 개발/운영 |
+
+<details>
+<summary style="font-size:75%;">자세히 보기</summary><br>
+
+- **대용량 엑셀 다운로드 개선**
+  - 조회 결과를 전부 메모리에 적재하던 방식을 POI SXSSF 스트리밍으로 전환
+  - 다운로드 중복 API 호출 제거, 조회 쿼리 fetchSize 조정
+  - 통합관리(주문/출고) 화면 전반에 적용
+
+- **멀티 판매채널 주문·클레임 수집 연동**
+  - 오픈마켓·자사몰 등 채널별 주문/클레임 수집 인터페이스 개발
+  - Python(FastAPI) 수집기와 콜백 기반 비동기 연동 — 수집 완료 시점에 후속 처리로 이어지는 구조
+  - 채널별 상이한 클레임 상태 체계를 내부 상태로 정규화
+
+- **동시성 처리**
+  - 송장 발번 동시 요청에 대한 lock 처리 적용 — 동일 대상에 번호가 중복 부여되는 문제 해소
+
+- **물류센터 단위 권한 체계 적용**
+  - 입고·재고·기초정보 전 메뉴의 그리드/조회에 물류센터 권한 분기 적용
+
+- **배치 운영**
+  - Quartz 클러스터 기반 스케줄러 운영, 처리 현황 모니터링 테이블 구성
+  - B2B 주문·출고 관련 알림 메일 스케줄러 개발 및 조건 정비
+
+- **레거시 현대화 (진행 중)**
+  - Spring Boot 2.7 → 3.5, Java 17 → 21 상향
+  - `javax` → `jakarta` 네임스페이스 전환, eGov 표준프레임워크 의존 제거, springdoc 2 전환
+  - 연관 저장소 5개 동시 전환
+
+- **Tech Stack**
+  - Java 17 / 21
+  - Spring Boot, MyBatis
+  - MySQL, Oracle
+  - Quartz
+  - Python (FastAPI)
+  - JSP, Maven, Linux
+
+</details><br>
+
+<!-- project end -->
+
 ### TAPartners
 
 <!-- project start -->
 
 |          |     |                            |
 | -------- | --- | -------------------------- |
-| period   |     | 24.01 - current            |
+| period   |     | 24.01 - 24.02              |
 | position |     | Back-end Engineer          |
 | project  |     | 건설사업관리 플랫폼 고도화 |
 
