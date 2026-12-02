@@ -119,9 +119,6 @@ languages:
         - name: Instagram
           title: SNS
           url: "https://www.instagram.com/_jxun_h/"
-        - name: Tistory
-          title: Tistory
-          url: "https://dreamtreeits.tistory.com/"
 
       editPost:
         URL: "https://github.com/Jxun-h/hugo_blog/tree/main/content"
