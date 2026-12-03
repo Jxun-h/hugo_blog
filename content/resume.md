@@ -21,24 +21,26 @@ TocOpen: false
 
 > 기술 노트와 재현 가능한 예제는 [engineering-notes](https://github.com/Jxun-h/engineering-notes) 에 정리하고 있습니다.
 
+### 기술 키워드
+
+`Java` `Spring Boot` `MyBatis` `MySQL` `Oracle` `Quartz / Spring Batch`
+`REST API` `OAuth2 · 인증` `Apache POI (SXSSF)` `대용량 데이터 처리` `서버·메모리 최적화`
+`Python` `Vue.js` `Git` `Linux`
+
+성취지향성 · 응용력 · 도전정신 · 협동심 · 의사소통
+
 ---
 
 ## Work Experience
 
-<!-- company start -->
-
 ### AiniNetworks
 
-<!-- project start -->
+**24.05 - current** · 솔루션개발 선임연구원
 
-|          |     |                                  |
-| -------- | --- | -------------------------------- |
-| period   |     | 24.05 - current                  |
-| position |     | 솔루션개발 선임연구원             |
-| project  |     | 커머스 주문·물류 플랫폼(OMS/WMS) 개발·운영 |
+커머스 주문·물류 플랫폼(OMS/WMS) 개발·운영
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 #### 사례 1. 대용량 엑셀 다운로드 메모리 초과 해결
 
@@ -81,20 +83,14 @@ TocOpen: false
 
 </details><br>
 
-<!-- project end -->
-
 ### TAPartners
 
-<!-- project start -->
+**24.01 - 24.03** · 컨설팅사업부 대리
 
-|          |     |                            |
-| -------- | --- | -------------------------- |
-| period   |     | 24.01 - 24.03              |
-| position |     | 컨설팅사업부 대리           |
-| project  |     | 건설사업관리 시스템 고도화  |
+건설사업관리 시스템 고도화
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 - **건설 대금 지급·청구 프로세스 고도화** — 기존 API 확장 및 비즈니스 로직 보완
 - **프론트엔드 화면 개선** — 대금 관련 화면 UI/UX 개선 및 일부 컴포넌트 신규 개발
@@ -106,16 +102,12 @@ TocOpen: false
 
 </details><br>
 
-<!-- project end -->
+**22.09 - 23.12** · 컨설팅사업부 대리
 
-|          |     |                                |
-| -------- | --- | -----------------------------  |
-| period   |     | 22.09 - 23.12                  |
-| position |     | 컨설팅사업부 대리               |
-| project  |     | 건설사업관리 시스템 구축/개발    |
+건설사업관리 시스템 구축/개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 #### 사례. 대용량 Excel Import 성능 개선 (44분 → 13초)
 
@@ -141,14 +133,12 @@ TocOpen: false
 
 ### Toogram Systems
 
-|          |     |                                |
-| -------- | --- | -----------------------------  |
-| period   |     | 19.12 - 21.01                  |
-| position |     | Python Back-end Engineer              |
-| project  |     | 선박 자율운항 최적항로 알고리즘 구축/개발         |
+**19.12 - 21.01** · Python Back-end Engineer
+
+선박 자율운항 최적항로 알고리즘 구축/개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 선박 장비 운항 데이터와 항로 데이터를 기반으로 최적 항로를 추천하고 시각화하는 웹 서비스.
 클라이언트사 데이터 담당자와 직접 소통하며 **요구사항 분석부터 서버 구축·데이터 처리·시각화까지 단독 수행**.
@@ -170,14 +160,12 @@ TocOpen: false
 
 </details><br>
 
-|          |     |                                |
-| -------- | --- | -----------------------------  |
-| period   |     | 19.07 - 20.01                  |
-| position |     | Python Back-end Engineer              |
-| project  |     | 선박 데이터 기반 이상탐지 알고리즘 개발 |
+**19.07 - 20.01** · Python Back-end Engineer
+
+선박 데이터 기반 이상탐지 알고리즘 개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 - **선박 데이터 기반 이상탐지 알고리즘 개발**
   - 선박 데이터 전처리
@@ -199,7 +187,7 @@ TocOpen: false
 ## Other Experience
 
 ### Blog
-<p style="font-size: 75%;">Author, Maintainer<br>21.08.28 - 현재</p>
+Author, Maintainer · 21.08.28 - 현재
 
 비정기적으로 새롭게 배우고 공부한 내용 등을 글로 작성해 공유합니다.  
 블로그는 현재 보고 계신 [Github Pages][2] 입니다.  
@@ -208,14 +196,14 @@ TocOpen: false
 
 ### Internship
 
-| M.Robo 산학협력 프로젝트 |     |                                |
-| -------- | --- | -----------------------------  |
-| period   |     | 18.10 - 19.01 (4개월)          |
-| position |     | 산학협력 참여                   |
-| project  |     | 상장폐지 예측 모델 개발          |
+#### M.Robo 산학협력 프로젝트
+
+**18.10 - 19.01 (4개월)** · 산학협력 참여
+
+상장폐지 예측 모델 개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 - **상장폐지 예측 모델 개발**
   - 데이터 수집 — 크롤링 봇 개발
@@ -231,14 +219,14 @@ TocOpen: false
 </details><br>
 
 
-| 한이음 ICT 멘토링 |     |                                |
-| -------- | --- | -----------------------------  |
-| period   |     | 18.04 - 18.11                  |
-| position |     | Intern             |
-| project  |     | 생활 법령 정보제공 챗봇 서비스 개발    |
+#### 한이음 ICT 멘토링
+
+**18.04 - 18.11** · Intern
+
+생활 법령 정보제공 챗봇 서비스 개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 - **생활 법령 정보제공 챗봇 서비스 개발**
   - Soap API 를 사용해 공공데이터포털 크롤링
@@ -255,14 +243,14 @@ TocOpen: false
 
 </details><br>
 
-| 씨에스리 ICT 인턴십 |     |                                |
-| -------- | --- | -----------------------------  |
-| period   |     | 18.03 - 18.06                  |
-| position |     | Intern             |
-| project  |     | 블럭코딩 데이터 분석툴(BigZami) 개발    |
+#### 씨에스리 ICT 인턴십
+
+**18.03 - 18.06** · Intern
+
+블럭코딩 데이터 분석툴(BigZami) 개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 - **블럭코딩 데이터 분석툴(BigZami) 개발**
   - Nexacro Flatform 기반 컴포넌트 개발 및 연결
@@ -278,14 +266,14 @@ TocOpen: false
 
 </details><br>
 
-| 씨에스리 ICT 인턴십 | | |
-| -------- | --- | -----------------------------  |
-| period   |     | 17.09 (1개월) |
-| position |     | Intern |
-| project  |     | IT 지식 제공 챗봇 개발 |
+#### 씨에스리 ICT 인턴십
+
+**17.09 (1개월)** · Intern
+
+IT 지식 제공 챗봇 개발
 
 <details>
-<summary style="font-size:75%;">자세히 보기</summary><br>
+<summary>자세히 보기</summary>
 
 - **IT 지식 제공 챗봇 개발**
   - Django 기반 개발 서버 환경구축
@@ -345,12 +333,12 @@ TocOpen: false
 ## Education
 
 ### Woosuk Univ.
-<p style="font-size: 75%;">정보보안학과<br>2012.03 - 2019.02<br>4.31 / 4.5</p>
+정보보안학과 · 2012.03 - 2019.02 · 4.31 / 4.5
 정보보안학과에서 4년간 공부하며, 거의 모든 과목을 높은 성적으로 이수하였습니다.<br>
 군대에 가기 전, 가고 싶은 곳에 지원하기 위한 준비를 위해 약 1년 간 휴학했습니다.
 
 ### 과학기술정보통신부(IITP) 교육과정
-<p style="font-size: 75%;">2018.09 - 2019.02</p>
+2018.09 - 2019.02
 
 IT 직무역량·인공지능 기초 교육과 산학협력 프로젝트 수행.
 
