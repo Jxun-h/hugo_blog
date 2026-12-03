@@ -1,14 +1,55 @@
 /*
  * 본문 가로 폭
  *
- * Tailwind Typography 기본값은 65ch 이고, ch 는 숫자 "0" 의 폭을 기준으로 한다.
- * 한글은 라틴 문자의 약 2배 폭이라 65ch 면 한 줄에 한글이 30자 남짓밖에 안 들어간다.
- * 90ch 로 두면 한글 기준 45자 안팎이 되어 읽기 리듬이 라틴 65ch 와 비슷해진다.
+ * 좁아 보이는 원인이 세 겹이라 세 군데를 같이 푼다.
  *
- * 더 넓히려면 이 값만 올리면 된다. 바깥 래퍼가 max-w-7xl(1280px) 이므로
- * 그 안에서는 자유롭게 조정할 수 있다.
+ * 1) 바깥 래퍼  baseof.html 의 <body> 가 max-w-7xl(1280px)
+ * 2) 좌우 여백  같은 <body> 의 lg:px-32 = 좌우 128px 씩 (합 256px)
+ * 3) 본문 폭    .prose / .max-w-prose 가 Tailwind Typography 기본 65ch
+ *
+ * 1·2 를 그대로 두고 3 만 올리면 금방 천장에 닿는다.
+ * 1280 - 256(여백) - 288(목차 컬럼) = 약 736px 밖에 안 남기 때문이다.
+ *
+ * ch 는 숫자 "0" 한 글자의 폭이다. 한글은 라틴 문자의 약 2배 폭이라
+ * 65ch 면 한 줄에 한글이 30자 남짓밖에 안 들어간다.
+ *
+ * 폭을 더 조정할 때 만지는 값은 아래 두 개다.
+ *   - --bf-wrapper : 페이지 전체 최대 폭
+ *   - .prose max-width : 본문 한 줄 길이
  */
+
+:root {
+  --bf-wrapper: 1600px;
+  --bf-gutter: 3rem;
+}
+
+/* 1·2 — 바깥 래퍼와 좌우 여백.
+ * body 에 .max-w-7xl 이 직접 붙어 있어 body.max-w-7xl(0,1,1) 이
+ * Tailwind 의 .lg\:px-32(0,1,0) 보다 우선한다. */
+body.max-w-7xl {
+  max-width: var(--bf-wrapper);
+}
+
+@media (min-width: 1024px) {
+  body.max-w-7xl {
+    padding-left: var(--bf-gutter);
+    padding-right: var(--bf-gutter);
+  }
+}
+
+/* 헤더·푸터 등 본문 밖에서 쓰이는 같은 래퍼도 맞춰 준다. */
+.max-w-7xl {
+  max-width: var(--bf-wrapper);
+}
+
+/* 3 — 본문 한 줄 길이. 120ch 면 한글 기준 60자 안팎. */
 .prose,
 .max-w-prose {
-  max-width: 90ch;
+  max-width: 120ch;
+}
+
+/* 본문 컬럼이 max-w-fit 이라 내용이 짧으면 폭이 줄어든다.
+ * 목차가 오른쪽에 붙을 자리를 남기고 나머지를 본문이 다 쓰게 한다. */
+.article-content {
+  width: 100%;
 }
