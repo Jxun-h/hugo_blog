@@ -50,68 +50,62 @@ ShowToc: false
 
 ### ⌨️ 문제 풀이
 
-1.  계단 수만 세는 것이라면 `dp[길이][마지막 숫자]` 로 충분하다.  
+1.  계단 수만 세는 것이라면 `dp[마지막 숫자]` 로 충분하다.  
     하지만 이 문제는 **0부터 9까지 모두 한 번씩은 나와야 한다**는 조건이 붙어 있어서,  
     지금까지 어떤 숫자가 나왔는지도 들고 다녀야 한다.
 
 2.  숫자는 0~9 열 개뿐이라 **등장 여부를 10비트 정수 하나로** 표현할 수 있다.  
     3과 5가 나왔다면 `0b0000101000` 이 되는 식이다. 상태는 아래 두 개다.
-    -   `last` : 마지막 자리 숫자 (0~9)
-    -   `mask` : 지금까지 등장한 숫자의 집합 (0 ~ 1023)
+    -   마지막 자리 숫자 (0~9)
+    -   지금까지 등장한 숫자의 집합 `bm` (0 ~ 1023)
 
-    `dp[last][mask]` 를 **그 상태로 끝나는 계단 수의 개수**로 둔다.
+    `dp[e][bm]` 을 **e로 끝나고 등장 집합이 bm인 계단 수의 개수**로 둔다.
 
 3.  시작은 첫 자리다. 0으로 시작할 수 없으므로 1부터 9까지만 넣는다.
 
     ```py
-    dp[d][1 << d] = 1    # d는 1 ~ 9
+    dp[i][1 << i] = 1    # i는 1 ~ 9
     ```
 
-4.  한 자리를 늘릴 때는 마지막 숫자에서 **1 크거나 1 작은 숫자**만 붙일 수 있다.  
-    0에서는 1로만, 9에서는 8로만 갈 수 있으므로 범위를 벗어나는 쪽은 버린다.
+4.  한 자리 늘릴 때는 **지금 자리 e를 기준으로 직전 자리가 무엇이었는지** 를 끌어온다.  
+    e의 직전은 e+1 이거나 e-1 이므로 두 곳에서 받아 더하면 된다.  
+    0에서는 1에서만, 9에서는 8에서만 올 수 있으므로 범위를 벗어나는 쪽은 빼고 센다.
 
     ```py
-    dp[nxt][mask | (1 << nxt)] += dp[last][mask]
+    dp_next[e][bm | (1 << e)] += dp[e + 1][bm]   # e < 9
+    dp_next[e][bm | (1 << e)] += dp[e - 1][bm]   # e > 0
     ```
 
-5.  길이를 N까지 늘린 뒤, **mask가 1023 (열 개 모두 등장)** 인 것들만 모두 더하면 답이다.  
+5.  길이를 N까지 늘린 뒤 **집합이 1023 (열 개 모두 등장)** 인 것들을 모두 더하면 답이다.  
     값이 커지므로 더할 때마다 1,000,000,000 으로 나눈 나머지를 취한다.
 
 6.  N이 1이면 한 자리로 열 개 숫자를 다 쓸 수 없으니 답이 0이다.  
-    반복문이 돌지 않고 `mask`가 1023 인 칸이 없으므로 따로 처리하지 않아도 0이 나온다.
-
+    반복문이 돌지 않고 1023 칸이 비어 있으므로 따로 처리하지 않아도 0이 나온다.
 <br>
 
 ### 🖥 소스 코드
 
 ```py
 from sys import stdin
-
-MOD = 1_000_000_000
-FULL = (1 << 10) - 1
-
 n = int(stdin.readline())
 
-# dp[last][mask]
-dp = [[0] * (FULL + 1) for _ in range(10)]
-for d in range(1, 10):
-    dp[d][1 << d] = 1
+re = 0
+dp = [[0 for _ in range(1024)] for _ in range(10)]
 
-for _ in range(n - 1):
-    nd = [[0] * (FULL + 1) for _ in range(10)]
-    for last in range(10):
-        row = dp[last]
-        for nxt in (last - 1, last + 1):
-            if 0 <= nxt <= 9:
-                tgt = nd[nxt]
-                bit = 1 << nxt
-                for mask in range(FULL + 1):
-                    v = row[mask]
-                    if v:
-                        tgt[mask | bit] = (tgt[mask | bit] + v) % MOD
-    dp = nd
+for i in range(1, 10):
+    dp[i][1 << i] = 1
 
-print(sum(dp[d][FULL] for d in range(10)) % MOD)
+for i in range(1, n):
+    dp_next = [[0 for _ in range(1024)] for _ in range(10)]
+    for e in range(10):
+        for bm in range(1024):
+            if e < 9:
+                dp_next[e][bm | (1 << e)] = (dp_next[e][bm | (1 << e)] + dp[e + 1][bm]) % 1000000000
+            if e > 0:
+                dp_next[e][bm | (1 << e)] = (dp_next[e][bm | (1 << e)] + dp[e - 1][bm]) % 1000000000
+    dp = dp_next
+
+print(sum([dp[i][1023] for i in range(10)]) % 1000000000)
 ```
 
 <br>

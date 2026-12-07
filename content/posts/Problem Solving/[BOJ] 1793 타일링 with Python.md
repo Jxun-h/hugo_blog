@@ -76,10 +76,9 @@ ShowToc: false
     파이썬은 정수에 크기 제한이 없어서 **그대로 더하면 된다.** 따로 큰 수 구현이 필요 없다.
 
 5.  테스트 케이스 개수가 주어지지 않고 **입력이 끝날 때까지** 읽어야 한다.  
-    `for line in stdin:` 으로 끝까지 읽고, 빈 줄은 건너뛴다.
+    `while` 로 계속 읽다가 더 읽을 것이 없어 변환에 실패하면 `except` 에서 빠져나오게 했다.
 
 6.  n마다 다시 계산하지 않고 **250까지 한 번만 채워두고** 꺼내 쓴다.
-
 <br>
 
 ### 🖥 소스 코드
@@ -87,20 +86,18 @@ ShowToc: false
 ```py
 from sys import stdin
 
-LIMIT = 251
-t = [0] * LIMIT
-t[0] = 1
-t[1] = 1
-for i in range(2, LIMIT):
-    t[i] = t[i - 1] + 2 * t[i - 2]
+dp = [0 for _ in range(251)]
+dp[0], dp[1] = 1, 1
 
-out = []
-for line in stdin:
-    line = line.strip()
-    if line:
-        out.append(t[int(line)])
+for i in range(2, 251):
+    dp[i] = dp[i - 1] + 2 * dp[i - 2]
 
-print('\n'.join(map(str, out)))
+while 1:
+    try:
+        print(dp[int(stdin.readline())])
+
+    except:
+        break
 ```
 
 <br>
@@ -114,4 +111,4 @@ print('\n'.join(map(str, out)))
     n이 250이면 자릿수가 60자리가 넘는데도 신경 쓸 게 없었다.
 
 3.  테스트 케이스 개수가 없는 입력 형식은 처음에 잘못 읽기 쉽다.  
-    `stdin` 을 그대로 순회하면 되고, 마지막 빈 줄 때문에 터지지 않게 `strip()` 으로 걸러줬다.
+    입력이 끝났는지를 따로 확인하는 대신 **예외로 빠져나오는 방법**이 간단해서 그렇게 처리했다.

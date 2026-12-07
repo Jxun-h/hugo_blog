@@ -61,134 +61,118 @@ ShowToc: false
 ### ⌨️ 문제 풀이
 
 1.  구역이 2N개이고 한 소대는 **한 구역 또는 두 구역**을 맡는다.  
-    두 구역을 맡는 소대가 하나 생길 때마다 필요한 소대가 하나씩 줄어들기 때문에,  
-    **소대 수의 최소 = 2N - (두 구역을 묶은 쌍의 최대 개수)** 가 된다.  
-    즉 최소화 문제가 **쌍을 최대한 많이 만드는 문제**로 바뀐다.
+    왼쪽 열부터 차례로 채워나가면서, **지금 열까지 덮는 데 필요한 소대의 최소 개수**를 기록하면 된다.
 
-2.  만들 수 있는 쌍은 세 가지뿐이다.
-    -   세로: `a[i]` 와 `b[i]` — 안쪽과 바깥쪽 같은 열
-    -   안쪽 가로: `a[i]` 와 `a[i+1]`
-    -   바깥쪽 가로: `b[i]` 와 `b[i+1]`
+2.  열 하나를 기준으로 상태는 세 가지뿐이다.
+    -   `a[i]` : i열 앞까지 **깔끔하게** 다 덮은 경우
+    -   `b[i]` : i열의 **안쪽 칸이 이미 앞 열과 묶여** 있는 경우
+    -   `c[i]` : i열의 **바깥쪽 칸이 이미 앞 열과 묶여** 있는 경우
 
-    각각 적의 수 합이 W 이하일 때만 묶을 수 있다. (`i+1` 은 N으로 나눈 나머지)
+3.  `a` 를 채울 때는 세 가지를 비교한다.
+    -   앞에서 한 칸이 튀어나와 있었다면 남은 칸을 혼자 덮는다 → `min(b[i]+1, c[i]+1)`
+    -   같은 열의 안쪽과 바깥쪽을 세로로 묶는다 → `a[i] + 1`
+    -   앞 열과 이번 열을 **안쪽끼리, 바깥쪽끼리 두 쌍으로** 묶는다 → `a[i-1] + 2`
 
-3.  열을 왼쪽부터 보면서 DP를 한다.  
-    `dp[i][s]` 의 `s` 는 **i번째 열에서 이미 앞 열과 묶여버린 칸**이 무엇인지를 나타낸다.
-    -   0: 둘 다 비어 있음 / 1: 안쪽이 묶임 / 2: 바깥쪽이 묶임 / 3: 둘 다 묶임
+    ```py
+    a[i+1] = min(b[i]+1, c[i]+1)
+    if zone1[i] + zone2[i] <= W: a[i+1] = min(a[i+1], a[i]+1)
+    if 안쪽도 바깥쪽도 가로로 묶이면: a[i+1] = min(a[i+1], a[i-1]+2)
+    ```
 
-4.  각 열에서 할 수 있는 선택은 아래와 같고, 묶을 때마다 쌍의 개수를 더해준다.
-    -   아무것도 안 묶는다 → 다음 상태 0
-    -   세로로 묶는다 (둘 다 비어 있고 합이 W 이하) → +1, 다음 상태 0
-    -   안쪽만 다음 열로 늘린다 → +1, 다음 상태 1
-    -   바깥쪽만 다음 열로 늘린다 → +1, 다음 상태 2
-    -   둘 다 다음 열로 늘린다 → +2, 다음 상태 3
+4.  `b`, `c` 는 **다음 열로 한 칸 튀어나가는 경우**다.  
+    그냥 혼자 덮고 넘어가거나, 가로로 묶을 수 있으면 반대쪽 상태에서 하나만 더하면 된다.
 
 5.  문제는 **도넛이라서 마지막 열과 첫 열이 이어져 있다**는 점이다.  
-    그냥 일자로 DP를 돌리면 이 연결을 놓친다.  
-    그래서 **이음새를 네 가지 경우로 나눠서** 각각 DP를 돌리고 가장 좋은 값을 고른다.
-    -   이음새로 아무것도 안 넘어감 → 0번 상태로 시작, 마지막 열도 늘리지 않음
-    -   안쪽만 넘어감 → 1번 상태로 시작, 마지막 열은 안쪽만 늘림
-    -   바깥쪽만 넘어감 → 2번 상태로 시작, 마지막 열은 바깥쪽만 늘림
-    -   둘 다 넘어감 → 3번 상태로 시작, 마지막 열은 둘 다 늘림
+    그냥 일자로 돌리면 이 연결을 놓치므로, **이음새를 네 가지 경우로 나눠서** 각각 돌리고 가장 작은 값을 고른다.
+    -   이음새로 아무것도 안 넘어감 → 그대로 `a[N]`
+    -   안쪽만 넘어감 → 0열의 안쪽을 미리 쓴 것으로 두고 시작, 답은 `c[N-1] + 1`
+    -   바깥쪽만 넘어감 → 반대로 두고 시작, 답은 `b[N-1] + 1`
+    -   둘 다 넘어감 → 양쪽 다 쓴 것으로 두고 시작, 답은 `a[N-1] + 2`
 
-    시작 상태를 미리 묶인 것으로 두면 **같은 쌍을 두 번 세는 일을 막을 수 있다.**
+    시작값을 미리 묶인 상태로 두면 **같은 쌍을 두 번 세는 일을 막을 수 있다.**
 
-6.  N이 1이면 가로로 묶을 상대가 자기 자신뿐이라 가로 쌍이 없다.  
-    세로로 묶을 수 있으면 1, 아니면 2를 바로 출력하도록 따로 처리했다.
-
+6.  N이 1이면 가로로 묶을 상대가 자기 자신뿐이라 이음새 경우를 아예 보지 않는다.  
+    `N > 1` 조건으로 걸러서 세로로 묶을 수 있으면 1, 아니면 2가 그대로 나오게 했다.
 <br>
 
 ### 🖥 소스 코드
 
 ```py
-from sys import stdin
+import sys
+T = int(sys.stdin.readline())
+results = []
+
+def recur(start, a, b, c):
+    for i in range(start, N):
+        a[i+1] = min(b[i]+1, c[i]+1)
+        if zone1[i] + zone2[i] <= W: a[i+1] = min(a[i+1], a[i]+1)
+        if i > 0 and zone1[i-1] + zone1[i] <= W and zone2[i-1] + zone2[i] <= W: a[i+1] = min(a[i+1], a[i-1]+2)
+
+        if i < N-1:
+            b[i+1] = a[i+1] + 1
+            if zone1[i+1] + zone1[i] <= W: b[i+1] = min(b[i+1], c[i] + 1)
+
+            c[i+1] = a[i+1]+1
+            if zone2[i+1] + zone2[i] <= W: c[i+1] = min(c[i+1], b[i] + 1)
+    
+    return a, b, c
 
 
-def solve(n, w, a, b):
-    if n == 1:
-        return 1 if a[0] + b[0] <= w else 2
+for _ in range(T):
+    N, W = map(int, sys.stdin.readline().split())
+    zone1 = list(map(int, sys.stdin.readline().split()))
+    zone2 = list(map(int, sys.stdin.readline().split()))
+    
+    a = [0 for _ in range(N+1)]
+    b = [0 for _ in range(N+1)]
+    c = [0 for _ in range(N+1)]
+    a[0] = 0
+    b[0] = 1
+    c[0] = 1
+    a, b, c = recur(0, a, b, c)
+    res = a[N]
+	
+    if N > 1 and zone1[0] + zone1[N-1] <= W:
+        a[1] = 1
+        b[1] = 2 
+        if zone2[0] + zone2[1] <= W: c[1] = 1 
+        else: c[1] = 2
+        
+        a, b, c = recur(1, a, b, c)
+        res = min(res, c[N-1] + 1)
+        
+    if N > 1 and zone2[0] + zone2[N-1] <= W:
+        a[1] = 1
+        c[1] = 2
+        if zone1[0] + zone1[1] <= W: b[1] = 1
+        else: b[1] = 2
+        
+        a, b, c = recur(1, a, b, c)
+        res = min(res, b[N-1] + 1)
 
-    inner = [a[i] + a[(i + 1) % n] <= w for i in range(n)]
-    outer = [b[i] + b[(i + 1) % n] <= w for i in range(n)]
-    vert = [a[i] + b[i] <= w for i in range(n)]
+    if N > 1 and zone1[0] + zone1[N-1] <= W and zone2[0] + zone2[N-1] <= W:
+        a[1] = 0
+        b[1] = 1
+        c[1] = 1
 
-    NEG = -10 ** 9
+        a, b, c = recur(1, a, b, c)
+        res = min(res, a[N-1] + 2)
+    
+    results.append(res)
 
-    def run(start_state, final_mode):
-        # final_mode: 0 이음 없음, 1 안쪽만, 2 바깥쪽만, 3 둘 다
-        dp = [NEG] * 4
-        dp[start_state] = 0
-        for i in range(n):
-            nd = [NEG] * 4
-            last = (i == n - 1)
-            for s in range(4):
-                if dp[s] == NEG:
-                    continue
-                cur = dp[s]
-                t_free = not (s & 1)
-                b_free = not (s & 2)
-
-                if last:
-                    if final_mode == 0:
-                        if t_free and b_free and vert[i]:
-                            nd[0] = max(nd[0], cur + 1)
-                        nd[0] = max(nd[0], cur)
-                    elif final_mode == 1:
-                        if t_free and inner[i]:
-                            nd[1] = max(nd[1], cur + 1)
-                    elif final_mode == 2:
-                        if b_free and outer[i]:
-                            nd[2] = max(nd[2], cur + 1)
-                    else:
-                        if t_free and b_free and inner[i] and outer[i]:
-                            nd[3] = max(nd[3], cur + 2)
-                    continue
-
-                nd[0] = max(nd[0], cur)
-                if t_free and b_free and vert[i]:
-                    nd[0] = max(nd[0], cur + 1)
-                if t_free and inner[i]:
-                    nd[1] = max(nd[1], cur + 1)
-                if b_free and outer[i]:
-                    nd[2] = max(nd[2], cur + 1)
-                if t_free and b_free and inner[i] and outer[i]:
-                    nd[3] = max(nd[3], cur + 2)
-            dp = nd
-        return dp[final_mode]
-
-    best = run(0, 0)
-    if inner[n - 1]:
-        best = max(best, run(1, 1))
-    if outer[n - 1]:
-        best = max(best, run(2, 2))
-    if inner[n - 1] and outer[n - 1]:
-        best = max(best, run(3, 3))
-    return 2 * n - best
-
-
-data = stdin.read().split()
-t = int(data[0])
-idx = 1
-out = []
-for _ in range(t):
-    n, w = int(data[idx]), int(data[idx + 1])
-    idx += 2
-    a = list(map(int, data[idx:idx + n])); idx += n
-    b = list(map(int, data[idx:idx + n])); idx += n
-    out.append(solve(n, w, a, b))
-
-print('\n'.join(map(str, out)))
+for result in results:
+    sys.stdout.write(str(result)+'\n')
 ```
 
 <br>
 
 ### 💾 느낀점
 
-1.  **"최소 소대 수"를 "최대 쌍 개수"로 뒤집은 것**이 이 문제의 시작이었다.  
-    그대로 최소화를 세려고 하면 상태가 복잡해지는데, 뒤집고 나니 평범한 DP가 됐다.
+1.  **열 단위로 끊어서 "앞에서 튀어나온 칸이 있는지"만 상태로 들고 가는 것**이 이 문제의 시작이었다.  
+    구역이 2N개라도 결국 한 열에서 생길 수 있는 모양은 세 가지뿐이다.
 
 2.  원형이라는 조건 하나 때문에 난이도가 확 올라가는 문제였다.  
-    이음새를 경우로 나눠 **시작 상태를 미리 묶인 것으로 두는 방법**은 원형 DP에서 계속 쓸 수 있을 것 같다.
+    이음새를 경우로 나눠 **시작값을 미리 묶인 것으로 두는 방법**은 원형 DP에서 계속 쓸 수 있을 것 같다.
 
 3.  N이 1일 때를 빼먹으면 가로로 자기 자신과 묶어버려서 답이 1 작게 나온다.  
     작은 입력을 손으로 몇 개 만들어보고 나서야 찾을 수 있었다.
