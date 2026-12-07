@@ -52,10 +52,15 @@
     .px-list{list-style:none;padding:0;margin:0;
       display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.1rem .9rem}
     .px-list li{margin:0}
-    .px-list a{display:block;padding:.3rem .4rem;border-radius:.35rem;
+    .px-list a{display:flex;gap:.45rem;align-items:baseline;padding:.3rem .4rem;border-radius:.35rem;
       text-decoration:none;color:inherit;font-size:.92rem;line-height:1.45}
     .px-list a:hover{background:rgba(128,128,128,.14)}
-    .px-no{display:inline-block;min-width:3.4em;opacity:.5;font-variant-numeric:tabular-nums}
+    .px-no{flex:0 0 auto;min-width:3.6em;text-align:end;opacity:.5;font-variant-numeric:tabular-nums}
+    .px-src{flex:0 0 auto;font-size:.66rem;font-weight:700;letter-spacing:.02em;
+      padding:.08rem .3rem;border-radius:.25rem;opacity:.75;
+      border:1px solid rgba(128,128,128,.45)}
+    .px-src-pg{opacity:.95;border-style:dashed}
+    .px-ti{min-width:0}
     .px-empty{display:none}
     .px-none{display:none;opacity:.6;margin-top:1rem}
   </style>
@@ -74,12 +79,20 @@
       {{ $rows := slice }}
       {{ range .pages }}
         {{ $t := .Title }}
-        {{ $m := findRE `[0-9]+` $t 1 }}
-        {{ $num := cond (gt (len $m) 0) (int (index $m 0)) 999999 }}
-        {{ $label := $t | replaceRE `^\[[^\]]*\]\s*` "" | replaceRE `\s+with\s+Python\s*$` "" | replaceRE `^[0-9]+\.?\s+` "" }}
-        {{ $rows = $rows | append (dict "num" $num "label" $label "url" .RelPermalink "title" $t) }}
+        {{/* 출처는 제목 앞 대괄호에서 가져온다 — [BOJ] / [Programmers] / [CS] */}}
+        {{ $src := "" }}
+        {{ $sm := findRE `^\[[^\]]+\]` $t 1 }}
+        {{ if $sm }}{{ $src = replaceRE `[\[\]]` "" (index $sm 0) }}{{ end }}
+        {{ $badge := $src }}
+        {{ if eq $src "Programmers" }}{{ $badge = "PG" }}{{ end }}
+        {{/* 번호는 대괄호 바로 뒤에 올 때만 인정한다 (제목 속 숫자를 집지 않도록) */}}
+        {{ $after := $t | replaceRE `^\[[^\]]*\]\s*` "" }}
+        {{ $nm := findRE `^[0-9]+` $after 1 }}
+        {{ $num := cond (gt (len $nm) 0) (int (index $nm 0)) 999999 }}
+        {{ $label := $after | replaceRE `\s+with\s+Python\s*$` "" | replaceRE `^[0-9]+\.?\s+` "" }}
+        {{ $rows = $rows | append (dict "num" $num "sk" (printf "%07d%s" $num $label) "badge" $badge "label" $label "url" .RelPermalink "title" $t) }}
       {{ end }}
-      {{ $rows = sort $rows "num" }}
+      {{ $rows = sort $rows "sk" }}
       <section class="px-group" id="g-{{ .key | urlize }}" data-group>
         <div class="px-gh">
           <h2>{{ .title }}</h2><span data-count data-total="{{ .count }}">{{ .count }}편</span>
@@ -88,7 +101,8 @@
           {{ range $rows }}
             <li data-row data-s="{{ lower .title }}">
               <a href="{{ .url }}">
-                {{ if lt .num 999999 }}<span class="px-no">{{ .num }}</span>{{ end }}{{ .label }}
+                <span class="px-no">{{ if lt .num 999999 }}{{ .num }}{{ else }}&mdash;{{ end }}</span
+                >{{ with .badge }}<span class="px-src px-src-{{ lower . }}">{{ . }}</span>{{ end }}<span class="px-ti">{{ .label }}</span>
               </a>
             </li>
           {{ end }}
