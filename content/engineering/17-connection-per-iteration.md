@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "한 건에 0.5초면 괜찮다. 그 한 건을 수백 번 반복하면 괜찮지 않다."
 tags: ["성능", "외부연동", "타임아웃", "커넥션풀"]
 categories: ["Engineering"]
+group: "성능"
+groupOrder: 1
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "유일해야 하는 값은 애플리케이션이 아니라 DB 가 보장한다."
 tags: ["동시성", "데이터베이스", "락"]
 categories: ["Engineering"]
+group: "동시성과 멱등성"
+groupOrder: 2
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

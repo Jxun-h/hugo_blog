@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "실질 상한은 경로에서 가장 짧은 타임아웃이다. 뒷단만 늘리면 아무것도 달라지지 않는다."
 tags: ["외부연동", "타임아웃", "커넥션풀", "네트워크"]
 categories: ["Engineering"]
+group: "외부 연동과 경계"
+groupOrder: 4
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

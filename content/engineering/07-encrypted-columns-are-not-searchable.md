@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "암호화는 기능이 아니라 제약이다. 어떤 조회가 필요한지 먼저 적고 저장 방식을 고른다."
 tags: ["개인정보", "암호화", "데이터베이스", "설계"]
 categories: ["Engineering"]
+group: "보안과 권한"
+groupOrder: 6
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

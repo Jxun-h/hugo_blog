@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "성능 작업의 첫 단계는 빠르게 만드는 것이 아니라 안 하게 만드는 것이다."
 tags: ["성능", "데이터베이스", "쿼리"]
 categories: ["Engineering"]
+group: "성능"
+groupOrder: 1
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

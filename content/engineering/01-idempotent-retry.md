@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "느려진 처리가 재시도를 부르고, 애플리케이션 조건문은 그 재시도를 막지 못한다."
 tags: ["동시성", "멱등성", "트랜잭션", "데이터베이스"]
 categories: ["Engineering"]
+group: "동시성과 멱등성"
+groupOrder: 2
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "숫자를 내보내는 일에서 어려운 부분은 쿼리가 아니라 기준이다."
 tags: ["집계", "배치", "데이터정합성"]
 categories: ["Engineering"]
+group: "데이터 정합성"
+groupOrder: 3
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

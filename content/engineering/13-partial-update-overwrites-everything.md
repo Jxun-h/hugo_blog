@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "null 은 값이 없다와 건드리지 마라를 동시에 뜻할 수 없다."
 tags: ["데이터베이스", "API설계", "일괄처리"]
 categories: ["Engineering"]
+group: "데이터 정합성"
+groupOrder: 3
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "공통화의 기준은 코드가 비슷한가가 아니라 바뀌는 이유가 같은가다."
 tags: ["외부연동", "아키텍처", "경계설계"]
 categories: ["Engineering"]
+group: "외부 연동과 경계"
+groupOrder: 4
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

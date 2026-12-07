@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "같은 질문에 답이 둘이면 둘은 반드시 달라진다."
 tags: ["데이터정합성", "쿼리", "엑셀"]
 categories: ["Engineering"]
+group: "데이터 정합성"
+groupOrder: 3
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "복제의 단위는 프로세스가 아니라 상태다."
 tags: ["배포", "운영", "배치", "락"]
 categories: ["Engineering"]
+group: "운영과 배포"
+groupOrder: 5
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

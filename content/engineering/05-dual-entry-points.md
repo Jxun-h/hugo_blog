@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "같은 업무에 진입점이 둘이면 규칙은 둘 다의 아래에 있어야 한다."
 tags: ["아키텍처", "배치", "레이어"]
 categories: ["Engineering"]
+group: "운영과 배포"
+groupOrder: 5
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

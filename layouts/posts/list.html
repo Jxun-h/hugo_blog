@@ -1,0 +1,127 @@
+{{ define "main" }}
+  {{/* 전 글에 공통으로 붙어 분류 가치가 없는 태그 */}}
+  {{ $skip := slice "ps" "백준" "boj" "자료구조" "알고리즘" "computer science" "cs" "프로그래머스" }}
+  {{ $minCount := 3 }}
+  {{ $all := .RegularPagesRecursive }}
+
+  {{/* 분류 묶음 만들기 */}}
+  {{ $groups := slice }}
+  {{ range $key, $taxo := site.Taxonomies.tags }}
+    {{ if not (in $skip (lower $key)) }}
+      {{ $pp := where $taxo.Pages "Section" "posts" }}
+      {{ if ge (len $pp) $minCount }}
+        {{ $groups = $groups | append (dict "key" $key "title" $taxo.Page.Title "pages" $pp "count" (len $pp)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $groups = sort $groups "count" "desc" }}
+
+  {{/* 어느 묶음에도 안 들어간 글 */}}
+  {{ $seen := slice }}
+  {{ range $groups }}{{ range .pages }}{{ $seen = $seen | append .RelPermalink }}{{ end }}{{ end }}
+  {{ $rest := slice }}
+  {{ range $all }}{{ if not (in $seen .RelPermalink) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
+  {{ if gt (len $rest) 0 }}
+    {{ $groups = $groups | append (dict "key" "기타" "title" "기타" "pages" $rest "count" (len $rest)) }}
+  {{ end }}
+
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
+    <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400">
+      전체 {{ len $all }}편 · 분류 {{ len $groups }}개
+    </div>
+  </header>
+
+  <section class="prose max-w-full dark:prose-invert">{{ .Content }}</section>
+
+  <style>
+    .px-idx{margin-top:1.5rem}
+    .px-search{width:100%;padding:.6rem .9rem;border-radius:.5rem;font-size:1rem;
+      border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.08);color:inherit}
+    .px-search:focus{outline:2px solid rgba(128,128,128,.45);outline-offset:1px}
+    .px-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 2rem}
+    .px-chip{font-size:.8rem;padding:.2rem .6rem;border-radius:999px;text-decoration:none;
+      border:1px solid rgba(128,128,128,.35);color:inherit;opacity:.85}
+    .px-chip:hover{opacity:1;border-color:currentColor}
+    .px-chip b{font-weight:600;opacity:.6;margin-inline-start:.3rem}
+    .px-group{margin-bottom:2.25rem;scroll-margin-top:6rem}
+    .px-gh{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .6rem;
+      padding-bottom:.35rem;border-bottom:1px solid rgba(128,128,128,.25)}
+    .px-gh h2{font-size:1.15rem;font-weight:700;margin:0}
+    .px-gh span{font-size:.8rem;opacity:.55}
+    .px-list{list-style:none;padding:0;margin:0;
+      display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.1rem .9rem}
+    .px-list li{margin:0}
+    .px-list a{display:block;padding:.3rem .4rem;border-radius:.35rem;
+      text-decoration:none;color:inherit;font-size:.92rem;line-height:1.45}
+    .px-list a:hover{background:rgba(128,128,128,.14)}
+    .px-no{display:inline-block;min-width:3.4em;opacity:.5;font-variant-numeric:tabular-nums}
+    .px-empty{display:none}
+    .px-none{display:none;opacity:.6;margin-top:1rem}
+  </style>
+
+  <div class="px-idx">
+    <input id="px-q" class="px-search" type="search" autocomplete="off"
+           placeholder="문제 번호나 제목으로 거르기 (예: 1003, 피보나치, 스택)">
+    <nav class="px-nav">
+      {{ range $groups }}
+        <a class="px-chip" href="#g-{{ .key | urlize }}">{{ .title }}<b>{{ .count }}</b></a>
+      {{ end }}
+    </nav>
+    <p id="px-none" class="px-none">조건에 맞는 글이 없다.</p>
+
+    {{ range $groups }}
+      {{ $rows := slice }}
+      {{ range .pages }}
+        {{ $t := .Title }}
+        {{ $m := findRE `[0-9]+` $t 1 }}
+        {{ $num := cond (gt (len $m) 0) (int (index $m 0)) 999999 }}
+        {{ $label := $t | replaceRE `^\[[^\]]*\]\s*` "" | replaceRE `\s+with\s+Python\s*$` "" | replaceRE `^[0-9]+\.?\s+` "" }}
+        {{ $rows = $rows | append (dict "num" $num "label" $label "url" .RelPermalink "title" $t) }}
+      {{ end }}
+      {{ $rows = sort $rows "num" }}
+      <section class="px-group" id="g-{{ .key | urlize }}" data-group>
+        <div class="px-gh">
+          <h2>{{ .title }}</h2><span data-count data-total="{{ .count }}">{{ .count }}편</span>
+        </div>
+        <ul class="px-list">
+          {{ range $rows }}
+            <li data-row data-s="{{ lower .title }}">
+              <a href="{{ .url }}">
+                {{ if lt .num 999999 }}<span class="px-no">{{ .num }}</span>{{ end }}{{ .label }}
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+
+  <script>
+    (function () {
+      var q = document.getElementById('px-q');
+      if (!q) return;
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-row]'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+      var none = document.getElementById('px-none');
+      function apply() {
+        var v = q.value.trim().toLowerCase();
+        var hits = 0;
+        rows.forEach(function (r) {
+          var ok = !v || r.getAttribute('data-s').indexOf(v) !== -1;
+          r.style.display = ok ? '' : 'none';
+          if (ok) hits++;
+        });
+        groups.forEach(function (g) {
+          var shown = g.querySelectorAll('[data-row]:not([style*="none"])').length;
+          g.classList.toggle('px-empty', shown === 0);
+          var c = g.querySelector('[data-count]');
+          if (c) c.textContent = (v ? shown + ' / ' + c.getAttribute('data-total') : c.getAttribute('data-total')) + '편';
+        });
+        none.style.display = hits ? 'none' : 'block';
+      }
+      q.addEventListener('input', apply);
+      apply();
+    })();
+  </script>
+{{ end }}

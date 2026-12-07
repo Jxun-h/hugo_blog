@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "바뀌는 이유가 다른 것은 같은 곳에 두지 않는다."
 tags: ["보안", "설정관리", "배포"]
 categories: ["Engineering"]
+group: "운영과 배포"
+groupOrder: 5
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

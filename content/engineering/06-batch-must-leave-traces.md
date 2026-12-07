@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "성공과 미실행은 겉보기에 같다. 자동으로 도는 것은 자기 실행을 남겨야 한다."
 tags: ["배치", "운영", "관측가능성"]
 categories: ["Engineering"]
+group: "운영과 배포"
+groupOrder: 5
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

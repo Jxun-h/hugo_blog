@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "메모리를 잡는 곳이 세 겹이다. 하나만 고치면 임계만 밀린다."
 tags: ["성능", "메모리", "스트리밍", "POI"]
 categories: ["Engineering"]
+group: "성능"
+groupOrder: 1
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "코드 밖으로 뺀 것은 배포 밖으로도 나간 것이다. 어긋남을 기계로 잡아야 한다."
 tags: ["다국어", "배포", "설정관리"]
 categories: ["Engineering"]
+group: "운영과 배포"
+groupOrder: 5
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

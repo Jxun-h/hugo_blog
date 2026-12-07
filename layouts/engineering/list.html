@@ -1,0 +1,57 @@
+{{ define "main" }}
+  {{ $order := slice "성능" "동시성과 멱등성" "데이터 정합성" "외부 연동과 경계" "운영과 배포" "보안과 권한" }}
+  {{ $all := .RegularPagesRecursive }}
+
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
+    <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400">전체 {{ len $all }}편</div>
+  </header>
+
+  <section class="prose max-w-full dark:prose-invert">{{ .Content }}</section>
+
+  <style>
+    .eg-wrap{margin-top:1.75rem}
+    .eg-group{margin-bottom:2.5rem}
+    .eg-gh{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .9rem;
+      padding-bottom:.35rem;border-bottom:1px solid rgba(128,128,128,.25)}
+    .eg-gh h2{font-size:1.2rem;font-weight:700;margin:0}
+    .eg-gh span{font-size:.8rem;opacity:.55}
+    .eg-item{display:block;padding:.6rem .7rem;margin:0 0 .25rem;border-radius:.45rem;
+      text-decoration:none;color:inherit}
+    .eg-item:hover{background:rgba(128,128,128,.12)}
+    .eg-t{display:flex;gap:.6rem;align-items:baseline}
+    .eg-n{font-variant-numeric:tabular-nums;opacity:.45;font-size:.85rem;min-width:1.6em}
+    .eg-h{font-weight:600;line-height:1.45}
+    .eg-s{margin:.2rem 0 0 2.2rem;font-size:.88rem;opacity:.65;line-height:1.5}
+    @media (max-width:640px){.eg-s{margin-left:0}}
+  </style>
+
+  <div class="eg-wrap">
+    {{ range $g := $order }}
+      {{ $pp := where $all "Params.group" $g }}
+      {{ if $pp }}
+        <section class="eg-group">
+          <div class="eg-gh"><h2>{{ $g }}</h2><span>{{ len $pp }}편</span></div>
+          {{ range sort $pp "File.BaseFileName" }}
+            {{ $no := index (findRE `^[0-9]+` .File.BaseFileName 1) 0 }}
+            <a class="eg-item" href="{{ .RelPermalink }}">
+              <span class="eg-t"><span class="eg-n">{{ $no }}</span><span class="eg-h">{{ .Title }}</span></span>
+              {{ with .Params.summary }}<span class="eg-s">{{ . }}</span>{{ end }}
+            </a>
+          {{ end }}
+        </section>
+      {{ end }}
+    {{ end }}
+
+    {{/* 묶음이 지정되지 않은 글 */}}
+    {{ $un := where $all "Params.group" nil }}
+    {{ if $un }}
+      <section class="eg-group">
+        <div class="eg-gh"><h2>기타</h2><span>{{ len $un }}편</span></div>
+        {{ range sort $un "File.BaseFileName" }}
+          <a class="eg-item" href="{{ .RelPermalink }}"><span class="eg-t"><span class="eg-h">{{ .Title }}</span></span></a>
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+{{ end }}

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "외부 데이터는 중복으로 온다고 가정한다. 중복은 예외가 아니라 정상 동작이다."
 tags: ["데이터수집", "멱등성", "데이터베이스"]
 categories: ["Engineering"]
+group: "데이터 정합성"
+groupOrder: 3
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "컴파일러가 읽지 않는 파일은 배포한 뒤에 처음 읽힌다."
 tags: ["배포", "설정관리", "테스트"]
 categories: ["Engineering"]
+group: "운영과 배포"
+groupOrder: 5
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

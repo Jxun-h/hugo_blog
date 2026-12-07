@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "트랜잭션이 닿지 않는 곳에 쓰기 시작하면 그때부터 상태가 설계의 중심이 된다."
 tags: ["트랜잭션", "외부연동", "상태설계"]
 categories: ["Engineering"]
+group: "외부 연동과 경계"
+groupOrder: 4
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false

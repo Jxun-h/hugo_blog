@@ -5,6 +5,8 @@ author: ["Jxun-h"]
 summary: "권한은 보이지 않게 하는 것이 아니라 닿을 수 없게 하는 것이다."
 tags: ["보안", "권한", "아키텍처"]
 categories: ["Engineering"]
+group: "보안과 권한"
+groupOrder: 6
 series: ["운영에서 배운 것"]
 ShowToc: true
 TocOpen: false
