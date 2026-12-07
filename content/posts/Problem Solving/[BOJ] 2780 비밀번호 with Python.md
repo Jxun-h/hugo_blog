@@ -1,7 +1,7 @@
 ---
 author: ["Jxun-h"]
 title: "[BOJ] 2780 비밀번호 with Python"
-date: "2026-12-07 15:50:00+09:00"
+date: "2026-12-07 09:50:00+09:00"
 description: ""
 summary: ""
 tags: ["자료구조", "PS", "DP", "백준", "BOJ"]

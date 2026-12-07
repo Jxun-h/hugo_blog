@@ -1,7 +1,7 @@
 ---
 author: ["Jxun-h"]
 title: "[BOJ] 2839 설탕 배달 with Python"
-date: "2026-12-07 16:00:00+09:00"
+date: "2026-12-07 10:00:00+09:00"
 description: ""
 summary: ""
 tags: ["자료구조", "PS", "그리디", "수학", "백준", "BOJ"]

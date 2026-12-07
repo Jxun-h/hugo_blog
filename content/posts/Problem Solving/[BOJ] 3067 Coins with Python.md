@@ -1,7 +1,7 @@
 ---
 author: ["Jxun-h"]
 title: "[BOJ] 3067 Coins with Python"
-date: "2026-12-07 16:10:00+09:00"
+date: "2026-12-07 10:10:00+09:00"
 description: ""
 summary: ""
 tags: ["자료구조", "PS", "DP", "백준", "BOJ"]
