@@ -1,0 +1,29 @@
+{{ define "main" }}
+  {{ $all := .RegularPagesRecursive }}
+
+  <header>
+    <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
+    <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400">전체 {{ len $all }}건</div>
+  </header>
+
+  <section class="prose max-w-full dark:prose-invert">{{ .Content }}</section>
+
+  <style>
+    .pj-wrap{margin-top:2rem}
+    .pj-item{display:block;padding:.9rem 1rem;margin:0 0 .6rem;border-radius:.5rem;
+      text-decoration:none;color:inherit;border:1px solid rgba(128,128,128,.25);
+      background:rgba(128,128,128,.04);transition:background .15s,border-color .15s}
+    .pj-item:hover{background:rgba(128,128,128,.12);border-color:rgba(128,128,128,.5)}
+    .pj-h{font-weight:700;line-height:1.45;font-size:1.02rem}
+    .pj-s{display:block;margin:.3rem 0 0;font-size:.9rem;opacity:.68;line-height:1.6}
+  </style>
+
+  <div class="pj-wrap">
+    {{ range $all.ByWeight }}
+      <a class="pj-item" href="{{ .RelPermalink }}">
+        <span class="pj-h">{{ .Title }}</span>
+        {{ with .Params.summary }}<span class="pj-s">{{ . }}</span>{{ end }}
+      </a>
+    {{ end }}
+  </div>
+{{ end }}

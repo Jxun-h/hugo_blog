@@ -107,7 +107,20 @@ update number_seq set next_val = next_val + 1 where prefix = ?;
 
 ## 재현
 
-별도 예제를 두지 않았다. [01번 예제](https://github.com/Jxun-h/engineering-notes/tree/main/examples/idempotent-fulfillment)가 같은 메커니즘을 증명한다 — 거기서 재고 차감을 번호 채번으로 바꿔 읽으면 그대로 들어맞는다.
+동작하는 최소 예제를 두었다 — [`examples/serial-number`](https://github.com/Jxun-h/engineering-notes/tree/main/examples/serial-number)
+
+테스트 넷이 각각 이걸 증명한다.
+
+| 테스트 | 보여주는 것 |
+|---|---|
+| `naive_assignsSameNumber_whenRequestsOverlap` | `select max + 1` 은 요청이 겹치면 **같은 번호를 두 건에 찍고 둘 다 성공한다** |
+| `naive_failsLoudly_whenUniqueConstraintGuardsTheColumn` | 유니크 제약이 있으면 틀린 번호가 나가는 대신 한쪽이 실패한다 |
+| `locked_assignsDistinctNumbers_whenRequestsOverlap` | 채번 행 `for update` 는 겹쳐도 번호를 가른다 |
+| `locked_assignsDistinctNumbers_underManyConcurrentRequests` | 여덟이 몰려도 대기할 뿐 실패하지 않는다 |
+
+버그를 재현하는 테스트도 **통과하도록** 작성했다. 깨진 동작을 단언문으로 고정해 두면, 나중에 누가 가드를 걷어냈을 때 테스트가 알려 준다.
+
+[01번 예제](https://github.com/Jxun-h/engineering-notes/tree/main/examples/idempotent-fulfillment)도 같은 메커니즘(TOCTOU)을 다른 소재로 증명한다.
 
 ## 일반화
 
