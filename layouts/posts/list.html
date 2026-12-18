@@ -40,7 +40,7 @@
   {{ end }}
 
   {{/* Programmers 분류 묶음 */}}
-  {{ $pgMin := 1 }}
+  {{ $pgMin := 3 }}
   {{ $pgGroups := slice }}
   {{ range $key, $taxo := site.Taxonomies.tags }}
     {{ if not (in $skip (lower $key)) }}
