@@ -2,9 +2,21 @@
   {{ $order := slice "성능" "동시성과 멱등성" "데이터 정합성" "외부 연동과 경계" "운영과 배포" "보안과 권한" }}
   {{ $all := .RegularPagesRecursive }}
 
+  {{ $eng := slice }}
+  {{ $cs := slice }}
+  {{ range $all }}
+    {{ if strings.HasPrefix .Title "[CS]" }}
+      {{ $cs = $cs | append . }}
+    {{ else }}
+      {{ $eng = $eng | append . }}
+    {{ end }}
+  {{ end }}
+
   <header>
     <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
-    <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400">전체 {{ len $all }}편</div>
+    <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400">
+      전체 {{ len $all }}편 · 운영 노트 {{ len $eng }}편 · 자료구조 (CS) {{ len $cs }}편
+    </div>
   </header>
 
   <section class="prose max-w-full dark:prose-invert">{{ .Content }}</section>
@@ -28,7 +40,7 @@
 
   <div class="eg-wrap">
     {{ range $g := $order }}
-      {{ $pp := where $all "Params.group" $g }}
+      {{ $pp := where $eng "Params.group" $g }}
       {{ if $pp }}
         <section class="eg-group">
           <div class="eg-gh"><h2>{{ $g }}</h2><span>{{ len $pp }}편</span></div>
@@ -43,8 +55,30 @@
       {{ end }}
     {{ end }}
 
+    {{/* 자료구조 (CS) 정리 글 */}}
+    {{ if $cs }}
+      {{ $csRows := slice }}
+      {{ range $cs }}
+        {{ $after := .Title | replaceRE `^\[CS\]\s*` "" }}
+        {{ $nm := findRE `^[0-9]+` $after 1 }}
+        {{ $num := cond (gt (len $nm) 0) (int (index $nm 0)) 999 }}
+        {{ $label := $after | replaceRE `^[0-9]+\.\s*` "" }}
+        {{ $csRows = $csRows | append (dict "num" $num "sk" (printf "%04d%s" $num $label) "label" $label "url" .RelPermalink "summary" .Params.summary) }}
+      {{ end }}
+      {{ $csRows = sort $csRows "sk" }}
+      <section class="eg-group" id="g-data-structure">
+        <div class="eg-gh"><h2>자료구조 (CS)</h2><span>{{ len $csRows }}편</span></div>
+        {{ range $csRows }}
+          <a class="eg-item" href="{{ .url }}">
+            <span class="eg-t"><span class="eg-n">{{ printf "%02d" .num }}</span><span class="eg-h">{{ .label }}</span></span>
+            {{ with .summary }}<span class="eg-s">{{ . }}</span>{{ end }}
+          </a>
+        {{ end }}
+      </section>
+    {{ end }}
+
     {{/* 묶음이 지정되지 않은 글 */}}
-    {{ $un := where $all "Params.group" nil }}
+    {{ $un := where $eng "Params.group" nil }}
     {{ if $un }}
       <section class="eg-group">
         <div class="eg-gh"><h2>기타</h2><span>{{ len $un }}편</span></div>

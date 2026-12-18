@@ -1,41 +1,89 @@
 {{ define "main" }}
   {{/* 전 글에 공통으로 붙어 분류 가치가 없는 태그 */}}
   {{ $skip := slice "ps" "백준" "boj" "자료구조" "알고리즘" "computer science" "cs" "프로그래머스" }}
-  {{ $minCount := 3 }}
   {{ $all := .RegularPagesRecursive }}
 
-  {{/* 분류 묶음 만들기 */}}
-  {{ $groups := slice }}
+  {{/* 플랫폼별 분리: BOJ / Programmers */}}
+  {{ $boj := slice }}
+  {{ $pg := slice }}
+  {{ range $all }}
+    {{ if strings.HasPrefix .Title "[BOJ]" }}
+      {{ $boj = $boj | append . }}
+    {{ else if strings.HasPrefix .Title "[Programmers]" }}
+      {{ $pg = $pg | append . }}
+    {{ end }}
+  {{ end }}
+
+  {{/* BOJ 분류 묶음 */}}
+  {{ $bojMin := 3 }}
+  {{ $bojGroups := slice }}
   {{ range $key, $taxo := site.Taxonomies.tags }}
     {{ if not (in $skip (lower $key)) }}
-      {{ $pp := where $taxo.Pages "Section" "posts" }}
-      {{ if ge (len $pp) $minCount }}
-        {{ $groups = $groups | append (dict "key" $key "title" $taxo.Page.Title "pages" $pp "count" (len $pp)) }}
+      {{ $pp := slice }}
+      {{ range where $taxo.Pages "Section" "posts" }}
+        {{ if strings.HasPrefix .Title "[BOJ]" }}
+          {{ $pp = $pp | append . }}
+        {{ end }}
+      {{ end }}
+      {{ if ge (len $pp) $bojMin }}
+        {{ $bojGroups = $bojGroups | append (dict "key" $key "title" $taxo.Page.Title "pages" $pp "count" (len $pp)) }}
       {{ end }}
     {{ end }}
   {{ end }}
-  {{ $groups = sort $groups "count" "desc" }}
+  {{ $bojGroups = sort $bojGroups "count" "desc" }}
+  {{ $bojSeen := slice }}
+  {{ range $bojGroups }}{{ range .pages }}{{ $bojSeen = $bojSeen | append .RelPermalink }}{{ end }}{{ end }}
+  {{ $bojRest := slice }}
+  {{ range $boj }}{{ if not (in $bojSeen .RelPermalink) }}{{ $bojRest = $bojRest | append . }}{{ end }}{{ end }}
+  {{ if gt (len $bojRest) 0 }}
+    {{ $bojGroups = $bojGroups | append (dict "key" "기타" "title" "기타" "pages" $bojRest "count" (len $bojRest)) }}
+  {{ end }}
 
-  {{/* 어느 묶음에도 안 들어간 글 */}}
-  {{ $seen := slice }}
-  {{ range $groups }}{{ range .pages }}{{ $seen = $seen | append .RelPermalink }}{{ end }}{{ end }}
-  {{ $rest := slice }}
-  {{ range $all }}{{ if not (in $seen .RelPermalink) }}{{ $rest = $rest | append . }}{{ end }}{{ end }}
-  {{ if gt (len $rest) 0 }}
-    {{ $groups = $groups | append (dict "key" "기타" "title" "기타" "pages" $rest "count" (len $rest)) }}
+  {{/* Programmers 분류 묶음 */}}
+  {{ $pgMin := 1 }}
+  {{ $pgGroups := slice }}
+  {{ range $key, $taxo := site.Taxonomies.tags }}
+    {{ if not (in $skip (lower $key)) }}
+      {{ $pp := slice }}
+      {{ range where $taxo.Pages "Section" "posts" }}
+        {{ if strings.HasPrefix .Title "[Programmers]" }}
+          {{ $pp = $pp | append . }}
+        {{ end }}
+      {{ end }}
+      {{ if ge (len $pp) $pgMin }}
+        {{ $pgGroups = $pgGroups | append (dict "key" $key "title" $taxo.Page.Title "pages" $pp "count" (len $pp)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $pgGroups = sort $pgGroups "count" "desc" }}
+  {{ $pgSeen := slice }}
+  {{ range $pgGroups }}{{ range .pages }}{{ $pgSeen = $pgSeen | append .RelPermalink }}{{ end }}{{ end }}
+  {{ $pgRest := slice }}
+  {{ range $pg }}{{ if not (in $pgSeen .RelPermalink) }}{{ $pgRest = $pgRest | append . }}{{ end }}{{ end }}
+  {{ if gt (len $pgRest) 0 }}
+    {{ $pgGroups = $pgGroups | append (dict "key" "기타" "title" "기타" "pages" $pgRest "count" (len $pgRest)) }}
   {{ end }}
 
   <header>
     <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title | emojify }}</h1>
     <div class="mt-1 mb-2 text-base text-neutral-500 dark:text-neutral-400">
-      전체 {{ len $all }}편 · 분류 {{ len $groups }}개
+      문제 풀이 {{ add (len $boj) (len $pg) }}편 · BOJ {{ len $boj }}편 · Programmers {{ len $pg }}편
     </div>
   </header>
 
   <section class="prose max-w-full dark:prose-invert">{{ .Content }}</section>
 
   <style>
-    .px-idx{margin-top:1.5rem}
+    .px-tabs{display:flex;gap:.5rem;margin:1.5rem 0 1.25rem;border-bottom:1px solid rgba(128,128,128,.25);padding-bottom:.75rem}
+    .px-tab{display:inline-flex;align-items:baseline;gap:.45rem;padding:.45rem 1rem;border-radius:.5rem;
+      font-size:.95rem;font-weight:600;cursor:pointer;border:1px solid rgba(128,128,128,.35);
+      background:transparent;color:inherit;opacity:.7;transition:opacity .15s,background .15s,border-color .15s}
+    .px-tab:hover{opacity:1;border-color:currentColor}
+    .px-tab.is-active{opacity:1;background:rgba(128,128,128,.18);border-color:currentColor}
+    .px-tab b{font-size:.8rem;font-weight:600;opacity:.7;font-variant-numeric:tabular-nums}
+    .px-panel{display:none}
+    .px-panel.is-active{display:block}
+    .px-meta{font-size:.88rem;opacity:.65;margin-bottom:.75rem}
     .px-search{width:100%;padding:.6rem .9rem;border-radius:.5rem;font-size:1rem;
       border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.08);color:inherit}
     .px-search:focus{outline:2px solid rgba(128,128,128,.45);outline-offset:1px}
@@ -52,48 +100,50 @@
     .px-list{list-style:none;padding:0;margin:0;
       display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.1rem .9rem}
     .px-list li{margin:0}
-    .px-list a{display:flex;gap:.45rem;align-items:baseline;padding:.3rem .4rem;border-radius:.35rem;
+    .px-list a{display:flex;gap:.5rem;align-items:baseline;padding:.3rem .4rem;border-radius:.35rem;
       text-decoration:none;color:inherit;font-size:.92rem;line-height:1.45}
     .px-list a:hover{background:rgba(128,128,128,.14)}
     .px-no{flex:0 0 auto;min-width:3.6em;text-align:end;opacity:.5;font-variant-numeric:tabular-nums}
-    .px-src{flex:0 0 auto;font-size:.66rem;font-weight:700;letter-spacing:.02em;
-      padding:.08rem .3rem;border-radius:.25rem;opacity:.75;
-      border:1px solid rgba(128,128,128,.45)}
-    .px-src-pg{opacity:.95;border-style:dashed}
     .px-ti{min-width:0}
     .px-empty{display:none}
     .px-none{display:none;opacity:.6;margin-top:1rem}
   </style>
 
-  <div class="px-idx">
-    <input id="px-q" class="px-search" type="search" autocomplete="off"
-           placeholder="문제 번호나 제목으로 거르기 (예: 1003, 피보나치, 스택)">
+  <div class="px-tabs" role="tablist" aria-label="문제 풀이 플랫폼 선택">
+    <button type="button" class="px-tab is-active" role="tab" aria-selected="true"
+            id="tab-boj" aria-controls="panel-boj" data-tab="boj">
+      BOJ <b>{{ len $boj }}</b>
+    </button>
+    <button type="button" class="px-tab" role="tab" aria-selected="false"
+            id="tab-programmers" aria-controls="panel-programmers" data-tab="programmers">
+      Programmers <b>{{ len $pg }}</b>
+    </button>
+  </div>
+
+  {{/* BOJ 패널 */}}
+  <div id="panel-boj" class="px-panel is-active" role="tabpanel" aria-labelledby="tab-boj" data-panel="boj">
+    <div class="px-meta">BOJ {{ len $boj }}편 · 분류 {{ len $bojGroups }}개</div>
+    <input class="px-search" type="search" autocomplete="off" data-search
+           placeholder="BOJ 문제 번호나 제목으로 거르기 (예: 1003, 피보나치, 스택)">
     <nav class="px-nav">
-      {{ range $groups }}
-        <a class="px-chip" href="#g-{{ .key | urlize }}">{{ .title }}<b>{{ .count }}</b></a>
+      {{ range $bojGroups }}
+        <a class="px-chip" href="#boj-g-{{ .key | urlize }}">{{ .title }}<b>{{ .count }}</b></a>
       {{ end }}
     </nav>
-    <p id="px-none" class="px-none">조건에 맞는 글이 없다.</p>
+    <p class="px-none" data-none>조건에 맞는 BOJ 글이 없다.</p>
 
-    {{ range $groups }}
+    {{ range $bojGroups }}
       {{ $rows := slice }}
       {{ range .pages }}
         {{ $t := .Title }}
-        {{/* 출처는 제목 앞 대괄호에서 가져온다 — [BOJ] / [Programmers] / [CS] */}}
-        {{ $src := "" }}
-        {{ $sm := findRE `^\[[^\]]+\]` $t 1 }}
-        {{ if $sm }}{{ $src = replaceRE `[\[\]]` "" (index $sm 0) }}{{ end }}
-        {{ $badge := $src }}
-        {{ if eq $src "Programmers" }}{{ $badge = "PG" }}{{ end }}
-        {{/* 번호는 대괄호 바로 뒤에 올 때만 인정한다 (제목 속 숫자를 집지 않도록) */}}
-        {{ $after := $t | replaceRE `^\[[^\]]*\]\s*` "" }}
+        {{ $after := $t | replaceRE `^\[BOJ\]\s*` "" }}
         {{ $nm := findRE `^[0-9]+` $after 1 }}
         {{ $num := cond (gt (len $nm) 0) (int (index $nm 0)) 999999 }}
-        {{ $label := $after | replaceRE `\s+with\s+Python\s*$` "" | replaceRE `^[0-9]+\.?\s+` "" }}
-        {{ $rows = $rows | append (dict "num" $num "sk" (printf "%07d%s" $num $label) "badge" $badge "label" $label "url" .RelPermalink "title" $t) }}
+        {{ $label := $after | replaceRE `\s+with\s+.+\s*$` "" | replaceRE `^[0-9]+\.?\s+` "" }}
+        {{ $rows = $rows | append (dict "num" $num "sk" (printf "%07d%s" $num $label) "label" $label "url" .RelPermalink "title" $t) }}
       {{ end }}
       {{ $rows = sort $rows "sk" }}
-      <section class="px-group" id="g-{{ .key | urlize }}" data-group>
+      <section class="px-group" id="boj-g-{{ .key | urlize }}" data-group>
         <div class="px-gh">
           <h2>{{ .title }}</h2><span data-count data-total="{{ .count }}">{{ .count }}편</span>
         </div>
@@ -101,8 +151,45 @@
           {{ range $rows }}
             <li data-row data-s="{{ lower .title }}">
               <a href="{{ .url }}">
-                <span class="px-no">{{ if lt .num 999999 }}{{ .num }}{{ else }}&mdash;{{ end }}</span
-                >{{ with .badge }}<span class="px-src px-src-{{ lower . }}">{{ . }}</span>{{ end }}<span class="px-ti">{{ .label }}</span>
+                <span class="px-no">{{ if lt .num 999999 }}{{ .num }}{{ else }}&mdash;{{ end }}</span>
+                <span class="px-ti">{{ .label }}</span>
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </div>
+
+  {{/* Programmers 패널 */}}
+  <div id="panel-programmers" class="px-panel" role="tabpanel" aria-labelledby="tab-programmers" data-panel="programmers">
+    <div class="px-meta">Programmers {{ len $pg }}편 · 분류 {{ len $pgGroups }}개</div>
+    <input class="px-search" type="search" autocomplete="off" data-search
+           placeholder="Programmers 문제 제목으로 거르기 (예: 거리두기, 메뉴 리뉴얼, 구현)">
+    <nav class="px-nav">
+      {{ range $pgGroups }}
+        <a class="px-chip" href="#pg-g-{{ .key | urlize }}">{{ .title }}<b>{{ .count }}</b></a>
+      {{ end }}
+    </nav>
+    <p class="px-none" data-none>조건에 맞는 Programmers 글이 없다.</p>
+
+    {{ range $pgGroups }}
+      {{ $rows := slice }}
+      {{ range .pages }}
+        {{ $t := .Title }}
+        {{ $label := $t | replaceRE `^\[Programmers\]\s*` "" | replaceRE `\s+with\s+.+\s*$` "" }}
+        {{ $rows = $rows | append (dict "label" $label "url" .RelPermalink "title" $t) }}
+      {{ end }}
+      {{ $rows = sort $rows "label" }}
+      <section class="px-group" id="pg-g-{{ .key | urlize }}" data-group>
+        <div class="px-gh">
+          <h2>{{ .title }}</h2><span data-count data-total="{{ .count }}">{{ .count }}편</span>
+        </div>
+        <ul class="px-list">
+          {{ range $rows }}
+            <li data-row data-s="{{ lower .title }}">
+              <a href="{{ .url }}">
+                <span class="px-ti">{{ .label }}</span>
               </a>
             </li>
           {{ end }}
@@ -113,29 +200,65 @@
 
   <script>
     (function () {
-      var q = document.getElementById('px-q');
-      if (!q) return;
-      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-row]'));
-      var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
-      var none = document.getElementById('px-none');
-      function apply() {
-        var v = q.value.trim().toLowerCase();
-        var hits = 0;
-        rows.forEach(function (r) {
-          var ok = !v || r.getAttribute('data-s').indexOf(v) !== -1;
-          r.style.display = ok ? '' : 'none';
-          if (ok) hits++;
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+
+      function setTab(name, syncHash) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-tab') === name;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
         });
-        groups.forEach(function (g) {
-          var shown = g.querySelectorAll('[data-row]:not([style*="none"])').length;
-          g.classList.toggle('px-empty', shown === 0);
-          var c = g.querySelector('[data-count]');
-          if (c) c.textContent = (v ? shown + ' / ' + c.getAttribute('data-total') : c.getAttribute('data-total')) + '편';
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.getAttribute('data-panel') === name);
         });
-        none.style.display = hits ? 'none' : 'block';
+        if (syncHash && history.replaceState) {
+          history.replaceState(null, '', '#' + name);
+        }
       }
-      q.addEventListener('input', apply);
-      apply();
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          setTab(t.getAttribute('data-tab'), true);
+        });
+      });
+
+      function initFromHash() {
+        var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+        if (h === 'programmers' || h.indexOf('pg-g-') === 0) {
+          setTab('programmers', false);
+        } else if (h === 'boj' || h.indexOf('boj-g-') === 0) {
+          setTab('boj', false);
+        }
+      }
+      window.addEventListener('hashchange', initFromHash);
+      initFromHash();
+
+      panels.forEach(function (panel) {
+        var q = panel.querySelector('[data-search]');
+        if (!q) return;
+        var rows = Array.prototype.slice.call(panel.querySelectorAll('[data-row]'));
+        var groups = Array.prototype.slice.call(panel.querySelectorAll('[data-group]'));
+        var none = panel.querySelector('[data-none]');
+        function apply() {
+          var v = q.value.trim().toLowerCase();
+          var hits = 0;
+          rows.forEach(function (r) {
+            var ok = !v || r.getAttribute('data-s').indexOf(v) !== -1;
+            r.style.display = ok ? '' : 'none';
+            if (ok) hits++;
+          });
+          groups.forEach(function (g) {
+            var shown = g.querySelectorAll('[data-row]:not([style*="none"])').length;
+            g.classList.toggle('px-empty', shown === 0);
+            var c = g.querySelector('[data-count]');
+            if (c) c.textContent = (v ? shown + ' / ' + c.getAttribute('data-total') : c.getAttribute('data-total')) + '편';
+          });
+          if (none) none.style.display = hits ? 'none' : 'block';
+        }
+        q.addEventListener('input', apply);
+        apply();
+      });
     })();
   </script>
 {{ end }}
