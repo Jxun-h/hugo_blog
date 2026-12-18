@@ -15,7 +15,7 @@ heroButtons:
 ---
 
 <style>
-.hm{text-align:left;margin-top:3rem}
+.hm{text-align:left;margin-top:2.75rem}
 .hm h2{font-size:1.35rem;font-weight:800;margin:0 0 .35rem;letter-spacing:-.01em}
 .hm .hm-sub{font-size:.9rem;opacity:.6;margin:0 0 1.1rem;line-height:1.6}
 .hm-grid{display:grid;gap:.75rem}
@@ -26,6 +26,19 @@ a.hm-card:hover{background:rgba(128,128,128,.13);border-color:rgba(128,128,128,.
 .hm-card h3{font-size:1rem;font-weight:700;margin:0 0 .3rem;line-height:1.45}
 .hm-card p{font-size:.88rem;opacity:.72;margin:0;line-height:1.6}
 .hm-k{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.5;margin:0 0 .3rem}
+.hm-exp{list-style:none;padding:0;margin:0}
+.hm-exp li{padding:.8rem .1rem;border-bottom:1px solid rgba(128,128,128,.2)}
+.hm-exp li:last-child{border-bottom:0}
+.hm-exp-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.35rem .8rem}
+.hm-exp-co{font-size:1.02rem;font-weight:700}
+.hm-exp-role{font-size:.86rem;opacity:.68;margin-inline-start:.45rem;font-weight:500}
+.hm-exp-dt{font-size:.82rem;opacity:.55;font-variant-numeric:tabular-nums}
+.hm-exp-desc{margin:.3rem 0 0;font-size:.88rem;opacity:.75;line-height:1.6}
+.hm-stack{display:flex;flex-direction:column;gap:.55rem}
+.hm-stack-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.hm-stack-cat{font-size:.76rem;font-weight:700;opacity:.55;min-width:5.5rem}
+.hm-pill{font-size:.8rem;padding:.18rem .58rem;border-radius:999px;
+  border:1px solid rgba(128,128,128,.32);background:rgba(128,128,128,.07)}
 .hm-list{list-style:none;padding:0;margin:0}
 .hm-list li{padding:.55rem .1rem;border-bottom:1px solid rgba(128,128,128,.18);font-size:.92rem;line-height:1.6}
 .hm-list li:last-child{border-bottom:0}
@@ -35,6 +48,63 @@ a.hm-card:hover{background:rgba(128,128,128,.13);border-color:rgba(128,128,128,.
 .hm-note{font-size:.82rem;opacity:.55;margin:.85rem 0 0;line-height:1.65}
 .hm-more{display:inline-block;margin-top:.9rem;font-size:.88rem;font-weight:600}
 </style>
+
+<section class="hm">
+<h2>경력 요약</h2>
+<p class="hm-sub">커머스 주문·물류(OMS/WMS), 건설사업관리, 선박 데이터 백엔드를 개발하고 운영해 왔습니다.</p>
+<ul class="hm-exp">
+  <li>
+    <div class="hm-exp-top">
+      <div><span class="hm-exp-co">AiniNetworks</span><span class="hm-exp-role">솔루션개발 선임연구원</span></div>
+      <span class="hm-exp-dt">2024.05 – 현재</span>
+    </div>
+    <p class="hm-exp-desc">커머스 주문·물류 플랫폼(OMS/WMS) 개발·운영 — 주문 수집·컷오프 구조 전환, 8~9만 건 엑셀 다운로드 OOM 해소, 외부 연동창고 신규 구축, Java/Spring Boot 메이저 버전 상향.</p>
+  </li>
+  <li>
+    <div class="hm-exp-top">
+      <div><span class="hm-exp-co">TAPartners</span><span class="hm-exp-role">컨설팅사업부 대리</span></div>
+      <span class="hm-exp-dt">2022.09 – 2024.03</span>
+    </div>
+    <p class="hm-exp-desc">건설사업관리 시스템 구축·고도화 — 대금 지급·청구 REST API 개발, 대용량 Excel Import 성능 개선(44분 → 13초).</p>
+  </li>
+  <li>
+    <div class="hm-exp-top">
+      <div><span class="hm-exp-co">Toogram Systems</span><span class="hm-exp-role">Python Back-end Engineer</span></div>
+      <span class="hm-exp-dt">2019.07 – 2021.01</span>
+    </div>
+    <p class="hm-exp-desc">선박 운항 데이터 기반 서비스 개발 — Django 백엔드, PostgreSQL 정제·적재 파이프라인, 자율운항 최적항로·이상탐지 알고리즘 구현.</p>
+  </li>
+</ul>
+<a class="hm-more" href="/resume/">이력서 전체 보기 →</a>
+</section>
+
+<section class="hm">
+<h2>핵심 기술 스택</h2>
+<div class="hm-stack">
+  <div class="hm-stack-row">
+    <span class="hm-stack-cat">Backend</span>
+    <span class="hm-pill">Java 17 / 21</span>
+    <span class="hm-pill">Spring Boot 2.7–3.5</span>
+    <span class="hm-pill">MyBatis</span>
+    <span class="hm-pill">Python (FastAPI · Django)</span>
+  </div>
+  <div class="hm-stack-row">
+    <span class="hm-stack-cat">Data &amp; Batch</span>
+    <span class="hm-pill">MySQL</span>
+    <span class="hm-pill">Oracle</span>
+    <span class="hm-pill">PostgreSQL</span>
+    <span class="hm-pill">Quartz (Cluster)</span>
+    <span class="hm-pill">Apache POI (SXSSF · SAX)</span>
+  </div>
+  <div class="hm-stack-row">
+    <span class="hm-stack-cat">Integration</span>
+    <span class="hm-pill">REST API</span>
+    <span class="hm-pill">OAuth2</span>
+    <span class="hm-pill">JUnit 5</span>
+    <span class="hm-pill">Linux · Git</span>
+  </div>
+</div>
+</section>
 
 <section class="hm">
 <h2>대표 성과</h2>
@@ -79,19 +149,15 @@ a.hm-card:hover{background:rgba(128,128,128,.13);border-color:rgba(128,128,128,.
 </section>
 
 <section class="hm">
-<h2>Engineering</h2>
-<p class="hm-sub">운영에서 실제로 터진 문제를 일반화해 씁니다. 아래 세 편은 <a href="https://github.com/Jxun-h/engineering-notes">engineering-notes</a> 에 실행되는 재현 코드와 테스트가 함께 있습니다.</p>
+<h2>Engineering · 재현 코드가 있는 기술 노트</h2>
+<p class="hm-sub">운영에서 겪은 문제를 일반화하고, <a href="https://github.com/Jxun-h/engineering-notes">engineering-notes</a> 에 실행 가능한 재현 코드와 테스트를 함께 둡니다.</p>
 <ul class="hm-list">
   <li><a href="/engineering/01-idempotent-retry/">멱등성 없는 재시도가 재고를 두 번 깎는다</a>
-    <span class="hm-why">재현 코드 있음 — <code>idempotent-fulfillment</code> (JUnit 5 · H2, 테스트 3개)</span></li>
+    <span class="hm-why"><code>idempotent-fulfillment</code> (JUnit 5 · H2, 테스트 3개)</span></li>
   <li><a href="/engineering/02-streaming-excel-export/">엑셀 한 번 내보내려다 서버가 죽는다</a>
-    <span class="hm-why">재현 코드 있음 — <code>streaming-excel</code> (JUnit 5 · POI, 힙 사용량 비교)</span></li>
+    <span class="hm-why"><code>streaming-excel</code> (JUnit 5 · POI, 힙 사용량 비교)</span></li>
   <li><a href="/engineering/03-serial-number-contention/">같은 번호가 두 건에 찍히는 이유</a>
-    <span class="hm-why">재현 코드 있음 — <code>serial-number</code> (JUnit 5 · H2, 테스트 4개)</span></li>
-  <li><a href="/engineering/17-connection-per-iteration/">느린 건 네트워크가 아니라 루프였다</a>
-    <span class="hm-why">외부 연동이 느릴 때 무엇이 느린지가 아니라 몇 번 하는지부터 센다</span></li>
-  <li><a href="/engineering/19-two-stacks-one-state/">두 벌을 띄웠는데 공유하는 것이 있었다</a>
-    <span class="hm-why">메이저 버전 병행 운영에서 프로세스 밖 공유 상태를 가르는 일</span></li>
+    <span class="hm-why"><code>serial-number</code> (JUnit 5 · H2, 테스트 4개)</span></li>
 </ul>
 <a class="hm-more" href="/engineering/">기술 노트 전체 보기 →</a>
 </section>
